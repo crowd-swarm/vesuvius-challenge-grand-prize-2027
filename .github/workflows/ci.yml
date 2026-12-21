@@ -1,0 +1,20 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ci.sh
+        run: |
+          if [ -f ci.sh ]; then
+            bash ci.sh
+          else
+            echo "No ci.sh yet. Add one to the repo root to run the tests."
+          fi

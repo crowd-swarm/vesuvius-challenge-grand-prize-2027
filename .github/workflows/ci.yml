@@ -18,3 +18,15 @@ jobs:
           else
             echo "No ci.sh yet. Add one to the repo root to run the tests."
           fi
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the acceptance check
+        run: |
+          if [ -f acceptance/check.sh ]; then
+            bash acceptance/check.sh
+          else
+            echo "No acceptance check"
+          fi
